@@ -50,13 +50,63 @@ node tools/render.js wed room && sh build.sh
 
 ## 换成自己的版本
 
-片头副标题、印章小字、结尾卡片的日期和视频作者栏，都从 `personal.json` 读取。没有这个文件时用默认文字。
+片子里有四处私人文字，都从项目根目录的 `personal.json` 读取。没有这个文件时，渲染出来的是公开版。
+
+先复制模板：
 
 ```sh
 cp personal.example.json personal.json
 ```
 
-`personal.json`、歌曲、照片和渲染结果都在 `.gitignore` 里，不会被提交。
+再改成自己的内容：
+
+```json
+{
+  "subtitle": "小明  写给  小红",
+  "stampNote": "2020.1.1",
+  "cardDate": "2020.1.1",
+  "artist": "小明 写给 小红"
+}
+```
+
+| 字段 | 出现在哪里 | 不填时 |
+|---|---|---|
+| `subtitle` | 0:07 片名下面的小字 | 把我们唱成一首歌 |
+| `stampNote` | 3:07 "小满"印章里的小字 | 持证上岗 |
+| `cardDate` | 结尾桌上卡片的日期 | 画一颗爱心 |
+| `artist` | 视频文件信息里的作者栏，画面上看不到 | 留空 |
+
+四个字段都可以省略，只写想改的就行。
+
+`personal.json`、歌曲、照片和渲染结果都在 `.gitignore` 里，不会被提交。真实信息只写进 `personal.json`，不要写进会被提交的 `personal.example.json`。
+
+### 改完以后重新渲染
+
+渲染过的镜头不会自动更新。新建或改了 `personal.json` 之后，重渲用到这些文字的四场：
+
+```sh
+node tools/render.js intro cert wed room && sh build.sh
+```
+
+### 同时保留私人版和公开版
+
+有了 `personal.json`，默认渲染的就是私人版。加上 `PUB=1` 会忽略它，渲染公开版：
+
+```sh
+# 私人版
+node tools/render.js intro cert wed room && sh build.sh
+mv build/film.mp4 build/film_private.mp4
+
+# 公开版
+export PUB=1
+node tools/render.js intro cert wed room && sh build.sh
+mv build/film.mp4 build/film_public.mp4
+unset PUB
+```
+
+两个版本都输出到 `build/film.mp4`，所以每渲完一版先改名，免得被下一版盖掉。
+
+### 换形象
 
 纸偶的发型、眼镜和衣服在 `src/people.js`，改完可以用 `npm run characters` 看造型表。
 
