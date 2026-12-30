@@ -1,0 +1,14 @@
+{
+  "name": "yuzhouzhiyouyigeyueliang-mv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《宇宙只有一个月亮》：一支用代码画的纸雕动画 MV",
+  "scripts": {
+    "build": "sh build.sh",
+    "render": "node tools/render.js",
+    "characters": "node tools/character_sheet.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

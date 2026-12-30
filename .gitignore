@@ -1,0 +1,15 @@
+# never commit: personal text, the song, photos, rendered output
+personal.json
+audio/
+photos/
+build/
+*.mp3
+*.wav
+*.mp4
+*.jpg
+*.png
+
+node_modules/
+fonts/*.ttf
+__pycache__/
+.DS_Store

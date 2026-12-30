@@ -1,0 +1,10 @@
+numpy
+scipy
+soundfile
+pillow
+
+# only for re-timing the captions (tools/asr.py, tools/align.py)
+faster-whisper
+librosa
+opencc-python-reimplemented
+pypinyin
